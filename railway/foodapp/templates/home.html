@@ -1,0 +1,253 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Home | Railway Food Delivery</title>
+<!-- Bootstrap CDN -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+/* ---------- GOOGLE FONT ---------- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{ margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; }
+
+body{ background:#f4f8ff; color:#333; }
+
+.navbar{
+  width:100%; padding:15px 40px;
+  background:linear-gradient(135deg,#005fda,#00b2ff);
+  color:white; display:flex; justify-content:space-between; align-items:center;
+  position:sticky; top:0; z-index:1000;
+}
+
+.navbar h2{ font-weight:600; }
+.navbar a{ color:white; text-decoration:none; margin-left:25px; font-weight:500; transition:0.3s; }
+.navbar a:hover{ opacity:0.8; }
+
+/* ---------- HERO ---------- */
+.hero{
+  width:100%; padding:100px 20px; text-align:center;
+  background:linear-gradient(135deg,#00b2ff,#005fda);
+  color:white;
+}
+
+.hero h1{ font-size:48px; margin-bottom:20px; animation:fadeIn 1s ease; }
+.hero p{ font-size:20px; margin-bottom:30px; animation:fadeIn 1.5s ease; }
+.hero .btn{ display:inline-block; padding:12px 25px; margin:10px; background:#ff7b00;
+  border-radius:8px; color:white; text-decoration:none; font-size:16px; transition:0.3s; }
+.hero .btn:hover{ background:#e96a00; }
+
+/* ---------- SECTIONS TITLE ---------- */
+.section-title{
+  text-align:center; margin:50px 0 20px; font-size:28px; font-weight:600; color:#005fcc;
+}
+
+/* ---------- FEATURED MENU GRID ---------- */
+.featured{
+  width:90%; margin:30px auto; display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:25px;
+}
+
+.featured-card{
+  background:white; border-radius:15px; overflow:hidden; box-shadow:0 4px 15px rgba(0,0,0,0.1);
+  transition:0.3s; animation:fadeIn 1s ease;
+}
+.featured-card:hover{ transform:translateY(-6px); }
+.featured-card img{ width:100%; height:180px; object-fit:cover; }
+
+.featured-card .info{ padding:15px; text-align:center; }
+.featured-card .info h4{ font-size:20px; font-weight:600; }
+.featured-card .info p{ color:#0077ff; font-weight:600; margin:8px 0; }
+.featured-card .info a{ display:inline-block; padding:6px 15px; background:#007bff; color:white; border-radius:6px; text-decoration:none; margin-right:5px; transition:0.3s; font-size:14px; }
+.featured-card .info a:hover{ background:#005fcc; }
+
+/* ---------- HOW IT WORKS ---------- */
+.steps{
+  width:90%; margin:30px auto; display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:25px;
+}
+
+.step-card{
+  background:white; padding:20px; border-radius:12px;
+  text-align:center; box-shadow:0 3px 12px rgba(0,0,0,0.08);
+  transition:0.3s;
+}
+.step-card:hover{ transform:translateY(-5px); }
+.step-card img{ width:70px; margin-bottom:10px; }
+
+/* ---------- WHY CHOOSE US ---------- */
+.features{
+  width:90%; margin:30px auto; display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:25px;
+}
+.feature-box{
+  background:linear-gradient(135deg,#00b2ff,#007bff);
+  padding:25px; border-radius:15px; color:white;
+  box-shadow:0 4px 12px rgba(0,0,0,0.1);
+  transition:0.3s; text-align:center;
+}
+.feature-box:hover{ transform:translateY(-6px); }
+
+/* ---------- REVIEWS ---------- */
+.reviews{
+  width:90%; margin:30px auto;
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:25px;
+}
+.review-card{
+  background:white; padding:20px;
+  border-radius:15px; box-shadow:0 3px 10px rgba(0,0,0,0.1);
+  animation:fadeIn 1s ease;
+}
+.review-card h4{ color:#005fcc; margin-bottom:8px; }
+
+/* ---------- FOOTER ---------- */
+.footer{ background:#001c3e; color:white; text-align:center; padding:18px 0; margin-top:40px; }
+
+/* ---------- ANIMATION ---------- */
+@keyframes fadeIn { from {opacity:0; transform:translateY(15px);} to {opacity:1; transform:translateY(0);} }
+
+@media (max-width:450px){
+  .navbar{ padding:10px 20px; }
+  .hero h1{ font-size:32px; }
+  .hero p{ font-size:16px; }
+}
+</style>
+</head>
+
+<body>
+
+
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg" style="background:linear-gradient(135deg,#005fda,#00b2ff);">
+  <div class="container-fluid">
+    <a class="navbar-brand text-white fw-bold" href="/">Railway Food</a>
+
+    <!-- Mobile Toggle -->
+    <button class="navbar-toggler text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+      <ul class="navbar-nav mb-2 mb-lg-0">
+
+        <li class="nav-item">
+          <a class="nav-link text-white fw-medium" href="/">Home</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link text-white fw-medium" href="/menu">Menu</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link text-white fw-medium" href="/track">Track Order</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link text-white fw-medium" href="/cart">Cart</a>
+        </li>
+
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<div class="hero">
+  <h1>Welcome to Railway Food Delivery 🍴</h1>
+  <p>Delicious meals delivered straight to your train seat!</p>
+  <a href="/menu" class="btn">View Menu</a>
+  <a href="/track" class="btn">Track Order</a>
+</div>
+
+<!-- Featured -->
+<h2 class="section-title">✨ Featured Dishes</h2>
+<div class="featured">
+  <div class="featured-card">
+    <img src="{% static 'images/veg.jpg' %}">
+    <div class="info">
+      <h4>Veg Thali</h4>
+      <p>₹120</p>
+      <a href="/order/2">Order Now</a>
+      <a href="#" class="cart-btn">Add to Cart</a>
+    </div>
+  </div>
+
+  <div class="featured-card">
+    <img src="{% static 'images/briyani.jpg' %}">
+    <div class="info">
+      <h4>Chicken Biryani</h4>
+      <p>₹180</p>
+      <a href="/order/1">Order Now</a>
+      <a href="#" class="cart-btn">Add to Cart</a>
+    </div>
+  </div>
+
+  <div class="featured-card">
+    <img src="{% static 'images/dosa.jpg' %}">
+    <div class="info">
+      <h4>Masala Dosa</h4>
+      <p>₹90</p>
+      <a href="/order/4">Order Now</a>
+      <a href="#" class="cart-btn">Add to Cart</a>
+    </div>
+  </div>
+</div>
+
+<!-- How it Works -->
+<h2 class="section-title">🚆 How It Works</h2>
+<div class="steps">
+  <div class="step-card">
+    <img src="https://cdn-icons-png.flaticon.com/512/2830/2830300.png">
+    <h4>Select Dish</h4>
+    <p>Choose from 100+ delicious items.</p>
+  </div>
+
+  <div class="step-card">
+    <img src="https://cdn-icons-png.flaticon.com/512/3601/3601654.png">
+    <h4>Enter PNR</h4>
+    <p>We locate your train automatically.</p>
+  </div>
+
+  <div class="step-card">
+    <img src="https://cdn-icons-png.flaticon.com/512/1046/1046784.png">
+    <h4>Get Delivery</h4>
+    <p>Your meal reaches your seat on time.</p>
+  </div>
+</div>
+
+<!-- Why Choose Us -->
+<h2 class="section-title">⭐ Why Choose Us</h2>
+<div class="features">
+  <div class="feature-box">Fresh & Hot Food</div>
+  <div class="feature-box">Fast Delivery</div>
+  <div class="feature-box">FSSAI Certified Kitchens</div>
+  <div class="feature-box">Affordable Prices</div>
+</div>
+
+<!-- Reviews -->
+<h2 class="section-title">💬 Customer Reviews</h2>
+<div class="reviews">
+  <div class="review-card">
+    <h4>Rohan Sharma</h4>
+    <p>“Amazing taste and quick delivery! Highly recommend.”</p>
+  </div>
+  <div class="review-card">
+    <h4>Priya Verma</h4>
+    <p>“Food came hot and fresh at Nagpur station. Love it!”</p>
+  </div>
+  <div class="review-card">
+    <h4>Amit Kumar</h4>
+    <p>“Best railway food service I have ever used.”</p>
+  </div>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+  © 2025 Railway Food Delivery — All Rights Reserved.
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

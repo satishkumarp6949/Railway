@@ -1,0 +1,17 @@
+# Python
+_pycache_/
+*.pyc
+
+# Django
+db.sqlite3
+
+# Environment
+venv/
+.env
+
+# VS Code
+.vscode/
+
+# Static files (optional)
+staticfiles/
+media/
